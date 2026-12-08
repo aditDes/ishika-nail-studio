@@ -290,7 +290,19 @@ footer p{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
     a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
   }
   f.addEventListener("input",upd);
-  Array.prototype.forEach.call(document.querySelectorAll("img[data-from]"),function(i){i.src=document.getElementById(i.getAttribute("data-from")).src});
+Array.prototype.forEach.call(
+    document.querySelectorAll("img[data-from]"),
+    function(i) {
+        var source = document.getElementById(i.getAttribute("data-from"));
+
+        if (source && source.src) {
+            i.src = source.src;
+        } else {
+            i.removeAttribute("src");
+            i.alt = "Gallery image not added yet";
+        }
+    }
+);
   f.addEventListener("submit",function(e){e.preventDefault()});
   var d=document.getElementById("thanks");
   a.addEventListener("click",function(){
